@@ -1,0 +1,60 @@
+## Interface: 16001
+## Title: Player Blacklist
+## Title-zhCN: 玩家黑名单
+## Notes: Player blacklists for the open world (PvP) and dungeons/raids. Icons and alerts when you see them or group with them. /ln
+## Notes-zhCN: 记录野外和副本黑名单，遇见或组队时提醒。输入 /ln 打开。
+## Notes-esES: Listas negras de jugadores: mundo abierto (PvP) y mazmorras/bandas. Iconos y avisos al verlos o agruparte con ellos. /ln
+## Notes-esMX: Listas negras de jugadores: mundo abierto (PvP) y mazmorras/bandas. Iconos y avisos al verlos o agruparte con ellos. /ln
+## Author: AndresNG97
+## Version: 1.0.3-zhCN.2
+## SavedVariables: ListaNegraDB
+## IconTexture: Interface\TargetingFrame\UI-RaidTargetingIcon_8
+## AddonCompartmentFunc: ListaNegra_OnCompartmentClick
+## X-Website: https://github.com/AndresNG97/black-list
+## X-License: MIT
+## X-Curse-Project-ID: 1812326
+
+# Runtime and texts
+Adapters\Runtime.lua
+Locales\Locale.lua
+Locales\esES.lua
+Locales\zhCN.lua
+
+# Domain: the rules, pure Lua (no WoW API)
+Domain\Names.lua
+Domain\Catalog.lua
+Domain\Entry.lua
+Domain\Blacklist.lua
+Domain\AlertPolicy.lua
+Domain\KillerGuess.lua
+Domain\Settings.lua
+
+# Application: use cases and the ports they need
+Application\Ports.lua
+Application\App.lua
+
+# Adapters: the ports on the WoW API, and game events / commands calling the use cases
+Adapters\Text.lua
+Adapters\Game.lua
+Adapters\Units.lua
+Adapters\Nameplates.lua
+Adapters\Alerts.lua
+Adapters\Notices.lua
+Adapters\GameEvents.lua
+Adapters\Slash.lua
+
+# UI
+UI\Theme.lua
+UI\Widgets.lua
+UI\Banner.lua
+UI\Editor.lua
+UI\ListPage.lua
+UI\SettingsPage.lua
+UI\MainWindow.lua
+UI\Options.lua
+UI\UnitMenu.lua
+UI\Tooltip.lua
+UI\Minimap.lua
+
+# Composition root: plugs the adapters into the application
+Main.lua

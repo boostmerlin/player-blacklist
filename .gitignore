@@ -1,0 +1,5 @@
+.test-deps/
+__pycache__/
+.venv/
+/dist/
+/artifacts/
