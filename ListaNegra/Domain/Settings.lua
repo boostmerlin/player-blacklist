@@ -75,6 +75,10 @@ function Settings.prepare(db)
 	fill(tbl(s, "minimap"), { angle = 200, hide = false })
 	tbl(s, "windows") -- window positions
 
+	-- History (1.1.0): who killed you and who you grouped with
+	local history = tbl(db, "history")
+	for _, kind in ipairs(ns.Domain.History.KINDS) do tbl(history, kind) end
+
 	local needsKeys = db.keyVersion ~= Settings.KEY_VERSION
 	db.keyVersion = Settings.KEY_VERSION
 	return db, needsKeys

@@ -32,11 +32,9 @@ def load(lua, ns, relative):
 
 def app_fixture(unicode_case=True):
     lua, ns = runtime(unicode_case=unicode_case)
-    for relative in ['Domain/Names.lua', 'Domain/Catalog.lua', 'Domain/Entry.lua',
-                     'Domain/Blacklist.lua', 'Domain/AlertPolicy.lua',
-                     'Domain/KillerGuess.lua', 'Domain/Settings.lua',
-                     'Application/Ports.lua', 'Application/App.lua']:
-        load(lua, ns, relative)
+    for line in (ROOT / 'ListaNegra.toc').read_text(encoding='utf-8').splitlines():
+        if line.startswith(('Domain\\', 'Application\\')):
+            load(lua, ns, line.replace('\\', '/'))
     app = lua.execute(b'''
         local ns = ...
         local ports, db = {}, {}
@@ -52,11 +50,183 @@ def app_fixture(unicode_case=True):
         ports.clock.now = function() return 100 end
         ports.player.name = function() return "Self" end
         ports.player.realm = function() return "TestRealm" end
+        ports.player.zone = function() return "TestZone" end
         ports.plates.clearAll, ports.plates.each = noop, noop
         ports.events.publish, ports.notices.notify = noop, noop
         return ns.App.new(ports):start()
     ''', ns)
     return lua, ns, app
+
+
+class HistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.lua, self.ns, self.app = app_fixture()
+        self.assertIsNotNone(self.ns[b'Domain'][b'History'], 'upstream history is not loaded')
+
+    def test_upgrade_preserves_lists_settings_and_existing_history(self):
+        lua, ns, app = self.lua, self.ns, self.app
+        entry, key = app[b'add'](app, b'pvp', '明月'.encode(), '星河'.encode(),
+                                lua.table_from({b'reason': '原备注'.encode()}))
+        app[b'settings'](app)[b'alertScale'] = 1.2
+        app[b'db'][b'history'] = None
+        app[b'start'](app)
+        self.assertEqual(app[b'historyCount'](app, b'kills'), 0)
+        self.assertEqual(app[b'historyCount'](app, b'party'), 0)
+        app[b'recordKiller'](app, lua.table_from({b'name': '明月'.encode(), b'realm': '星河'.encode()}))
+        app[b'start'](app)
+        self.assertEqual(app[b'historyCount'](app, b'kills'), 1)
+        self.assertEqual(app[b'entry'](app, b'pvp', key)[b'reason'], '原备注'.encode())
+        self.assertEqual(app[b'settings'](app)[b'alertScale'], 1.2)
+        self.assertEqual(app[b'db'][b'keyVersion'], 3)
+
+    def test_fresh_install_has_numeric_alert_scale_for_settings_slider(self):
+        self.assertEqual(self.app[b'settings'](self.app)[b'alertScale'], 1)
+
+    def test_kill_history_records_unlisted_players_without_auto_blacklisting(self):
+        lua, app = self.lua, self.app
+        app[b'settings'](app)[b'killerPrompt'] = False
+        p = app[b'p']
+        p[b'units'][b'canAttack'] = lambda unit: True
+        p[b'units'][b'targetsMe'] = lambda unit: True
+        p[b'units'][b'identity'] = lambda unit: ('明月'.encode(), '星河'.encode(), b'Player-1')
+        p[b'units'][b'info'] = lambda unit: lua.table_from({b'guid': b'Player-1', b'level': 35})
+        for _ in range(2):
+            app[b'died'](app)
+        record = app[b'historyEntry'](app, b'kills', '明月-星河'.encode())
+        self.assertEqual(record[b'count'], 2)
+        self.assertEqual(record[b'level'], 35)
+        self.assertEqual(record[b'zone'], b'TestZone')
+        self.assertEqual(app[b'count'](app, b'pvp'), 0)
+        p[b'units'][b'identity'] = lambda unit: None
+        app[b'died'](app)
+        self.assertEqual(record[b'count'], 2)
+
+    def test_group_history_dedupes_roster_events_and_reload_but_counts_later_group(self):
+        lua, ns, app = self.lua, self.ns, self.app
+        p = app[b'p']
+        p[b'party'][b'inGroup'] = lambda: True
+        p[b'party'][b'members'] = lambda: lua.table_from([b'party1'])
+        identity = lambda unit: ('明月'.encode(), '星河'.encode(), b'Player-1')
+        p[b'units'][b'identity'] = identity
+        p[b'units'][b'info'] = lambda unit: lua.table_from({b'level': 35})
+        app[b'checkGroup'](app)
+        app[b'checkGroup'](app)
+        # Lua's port validator expects functions; Lupa exposes Python callbacks
+        # as userdata, so wrap the simulated game APIs before rebuilding the app.
+        lua.execute(b'''
+            local ns, ports = ...
+            for port, methods in pairs(ns.Ports.CONTRACT) do
+                for _, method in ipairs(methods) do
+                    local callback = ports[port][method]
+                    if type(callback) ~= "function" then
+                        ports[port][method] = function(...) return callback(...) end
+                    end
+                end
+            end
+        ''', ns, p)
+        app = ns[b'App'][b'new'](p)
+        app[b'start'](app)
+        p[b'clock'][b'epoch'] = lambda: 1800000010
+        app[b'checkGroup'](app)
+        record = app[b'historyEntry'](app, b'party', '明月-星河'.encode())
+        self.assertEqual(record[b'count'], 1)
+        p[b'units'][b'identity'] = lambda unit: None
+        app[b'checkGroup'](app)
+        self.assertEqual(app[b'historyCount'](app, b'party'), 1)
+        p[b'clock'][b'epoch'] = lambda: 1800000400
+        p[b'units'][b'identity'] = identity
+        app[b'checkGroup'](app)
+        self.assertEqual(record[b'count'], 1)
+        p[b'party'][b'inGroup'] = lambda: False
+        app[b'checkGroup'](app)
+        p[b'party'][b'inGroup'] = lambda: True
+        p[b'clock'][b'epoch'] = lambda: 1800000800
+        app[b'checkGroup'](app)
+        self.assertEqual(record[b'count'], 2)
+        self.assertEqual(app[b'count'](app, b'grupo'), 0)
+
+    def test_history_keeps_latest_300_and_clear_does_not_touch_other_data(self):
+        lua, app = self.lua, self.app
+        for i in range(301):
+            app[b'p'][b'clock'][b'epoch'] = lambda i=i: 1800000000 + i
+            app[b'recordKiller'](app, lua.table_from({b'name': ('Player%d' % i).encode(), b'realm': b'Realm'}))
+        self.assertEqual(app[b'historyCount'](app, b'kills'), 300)
+        self.assertIsNone(app[b'historyEntry'](app, b'kills', b'player0-realm'))
+        self.assertEqual(app[b'historyEntries'](app, b'kills')[1][b'e'][b'name'], b'Player300')
+        app[b'forget'](app, b'kills', b'player300-realm')
+        self.assertEqual(app[b'historyCount'](app, b'kills'), 299)
+        entry, key = app[b'add'](app, b'pvp', b'Player1', b'Realm', lua.table_from({b'reason': b'note'}))
+        app[b'p'][b'units'][b'info'] = lambda unit: lua.table()
+        app[b'recordMember'](app, b'player1-realm', b'Player1', b'Realm', b'party1')
+        app[b'clearHistory'](app, b'kills')
+        self.assertEqual(app[b'historyCount'](app, b'kills'), 0)
+        self.assertEqual(app[b'historyCount'](app, b'party'), 1)
+        self.assertEqual(app[b'entry'](app, b'pvp', key)[b'reason'], b'note')
+
+    def test_chinese_secondary_names_stay_distinct_in_history(self):
+        lua, app = self.lua, self.app
+        for full in ('明月 星河', '明月-星河', '明月 长空'):
+            name, realm = app[b'parseName'](app, full.encode(), True)
+            app[b'recordKiller'](app, lua.table_from({b'name': name, b'realm': realm}))
+        self.assertEqual(app[b'historyCount'](app, b'kills'), 2)
+        self.assertEqual(app[b'historyEntry'](app, b'kills', '明月-星河'.encode())[b'count'], 2)
+        self.assertEqual(app[b'historyEntry'](app, b'kills', '明月-长空'.encode())[b'count'], 1)
+
+    def test_history_command_opens_history_in_chinese_locale(self):
+        lua, ns = runtime(b'zhCN')
+        load(lua, ns, 'Locales/Locale.lua')
+        load(lua, ns, 'Locales/zhCN.lua')
+        lua.execute(b'''strtrim = function(s) return s:match("^%s*(.-)%s*$") end
+            SlashCmdList = {}''')
+        ns[b'onLoad'] = lambda callback: callback()
+        ns[b'listId'] = lambda value: None
+        opened = []
+        ns[b'openWindow'] = lambda tab: opened.append(tab)
+        load(lua, ns, 'Adapters/Slash.lua')
+        for command in (b'history', b'historial'):
+            lua.globals()[b'SlashCmdList'][b'LISTANEGRA'](command)
+        self.assertEqual(opened, [b'historial', b'historial'])
+        self.assertEqual(ns[b'L'][b'history'], b'history')
+
+    def test_history_row_opens_editor_with_chinese_identity_not_history_counters(self):
+        lua, ns, app = self.lua, self.ns, self.app
+        ns[b'app'] = app
+        ns[b'UI'] = lua.table_from({b'C': lua.table()})
+        load(lua, ns, 'Locales/Locale.lua')
+        load(lua, ns, 'UI/HistoryPage.lua')
+        add_to = lua.execute(b'''
+            local ns = ...
+            local visited = {}
+            local function find(fn, wanted)
+                if visited[fn] then return end
+                visited[fn] = true
+                for i = 1, 100 do
+                    local name, value = debug.getupvalue(fn, i)
+                    if not name then break end
+                    if name == wanted then return value end
+                    if type(value) == "function" then
+                        local found = find(value, wanted)
+                        if found then return found end
+                    end
+                end
+            end
+            return assert(find(ns.UI.HistoryPage.build, "addTo"))
+        ''', ns)
+        opened = []
+        ns[b'openEditor'] = lambda opts: opened.append(opts)
+        record = lua.table_from({b'name': '明月'.encode(), b'realm': '星河'.encode(),
+                                 b'count': 7, b'level': 35, b'guid': b'Player-1'})
+        add_to(lua.table_from({b'e': record, b'kind': b'kills'}), b'pvp')
+        self.assertEqual(opened[0][b'name'], '明月'.encode())
+        self.assertEqual(opened[0][b'realm'], '星河'.encode())
+        self.assertEqual(opened[0][b'info'][b'level'], 35)
+        self.assertIsNone(opened[0][b'info'][b'count'])
+        self.assertIsNone(opened[0][b'info'][b'kills'])
+        entry, key = app[b'add'](app, b'pvp', '明月'.encode(), '星河'.encode(), lua.table())
+        add_to(lua.table_from({b'e': record, b'kind': b'kills'}), b'pvp')
+        self.assertEqual(opened[1][b'mode'], b'edit')
+        self.assertEqual(opened[1][b'key'], key)
+        self.assertEqual(entry[b'name'], '明月'.encode())
 
 
 class NamesTests(unittest.TestCase):

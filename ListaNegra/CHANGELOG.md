@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0-zhCN.1 · 合入上游 1.1.0
+
+- 合入上游提交 `305212525e4dab9c186bff6c8f3a220b05abcb87` 的全部运行代码更新。
+- 新增“历史”页，分别记录疑似击杀者和组队玩家，以及次数、时间和地点；每栏保留最近 300 人。
+- 支持从历史添加或编辑黑名单、移除单条历史、分别清空两栏；使用 `/ln history` 打开。
+- 补齐历史页面和命令帮助的简体中文翻译。
+- 保留中文首字修复、空格全名匹配、旧记录迁移和列表搜索改进。
+- 恢复上游因注释拼接而遗漏的提醒缩放默认值，避免新安装时设置项缺少数值。
+- 增加历史计数、组队重载去重、旧数据保留、清空隔离和中文编辑入口的测试。
+
 ## 1.0.3-zhCN.2 · 非官方简体中文修改版
 
 基于 AndresNG97 的 Player Blacklist 1.0.3，保留原作者署名和 MIT 许可。
@@ -12,6 +22,15 @@
 - 新增 11 项自动测试，检查姓名处理、匹配、迁移、搜索、翻译和 Lua 5.1 语法。
 
 下方为原版更新记录。
+
+## 1.1.0
+
+- **New History tab**, with two separate lists side by side:
+  - **Killed me**: every enemy player who seems to have killed you, how many times, when and where. They don't need to be on a list.
+  - **Grouped with**: everyone you were in a party or raid with, how many groups together, when and where.
+- Click someone in the history to add them to a list (or edit them if they're already on it). Right-click for both lists and to remove them from the history. Each list has its own Clear button.
+- New `/ln history` (`/ln historial`) opens it.
+- Each history keeps the last 300 people; the oldest are dropped.
 
 ## 1.0.3
 

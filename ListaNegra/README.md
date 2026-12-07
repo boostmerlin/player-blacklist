@@ -1,10 +1,10 @@
 # Player Blacklist
 
-> This is the unofficial Simplified Chinese edition, **1.0.3-zhCN.2**, based on the original 1.0.3 by AndresNG97. See [中文说明](README.zhCN.md) and [the modified edition repository](https://github.com/boostmerlin/player-blacklist) for installation and changes.
+> This is the unofficial Simplified Chinese edition, **1.1.0-zhCN.1**, based on the original 1.1.0 by AndresNG97. See [中文说明](README.zhCN.md) and [the modified edition repository](https://github.com/boostmerlin/player-blacklist) for installation and changes.
 
 An add-on for **World of Warcraft: Forever** that keeps blacklists of players and warns you when you run into them.
 
-*[Leer en español (upstream 1.0.3)](https://github.com/AndresNG97/black-list/blob/2ae09012aa63121771253c9e7a8353ff23876453/README.es.md)*
+*[Leer en español](README.es.md)*
 
 - **Open world (PvP):** the people who camp you, gank you or jump you while you quest. When one of them is nearby, it puts a skull over their head and shows an alert with your reasons and how many times they've killed you.
 - **Dungeons / Raids:** ninjas, toxic players, leavers... It warns you when you invite one of them, when one of them invites you, and when you join a group they're in.
@@ -15,6 +15,7 @@ An add-on for **World of Warcraft: Forever** that keeps blacklists of players an
 - **Alerts you set up per list:** when to alert (when nearby; for Dungeons / Raids also when they're in your group and on invites, yours or theirs), how (on-screen alert, chat, nameplate icon), icon, sound, color, duration and how often it repeats.
 - **On-screen alert** you can move and resize.
 - **When you die**, it offers to add the enemy player who seems to have killed you, and counts the kills.
+- **History** with two separate lists: who killed you and who you grouped with, whether they're on a list or not. Click someone to add them to a list.
 - **Right-click** on portraits and chat names to add, edit or remove.
 - **Tooltip** shows the list and the reasons when you mouse over someone listed.
 - **Minimap icon** (click: lists · right-click: alerts · drag: move).
@@ -39,6 +40,7 @@ An add-on for **World of Warcraft: Forever** that keeps blacklists of players an
 |---|---|
 | `/ln` | Opens or closes the window |
 | `/ln alerts` | Alert settings |
+| `/ln history` | Who killed you and who you grouped with |
 | `/ln pvp` · `/ln group` | Adds your target to that list |
 | `/ln group Name toxic ninja free note` | Adds by name with reasons and a note |
 | `/ln group * ninja` | Same, with your target |
@@ -92,10 +94,11 @@ Domain/        the rules, pure Lua: no WoW API (checked automatically)
   Blacklist      the two lists: find, add, remove, move, GUID index, key migration
   AlertPolicy    which list alerts, cooldowns, nameplate icon
   KillerGuess    who killed you (suspects in the last 20 seconds)
+  History        who killed you and who you grouped with: counts, dates, oldest dropped
   Settings       defaults and migrations of the saved data
 Application/   use cases
   Ports          what the application needs from outside (clock, store, units, alerts...)
-  App            every use case: add, remove, seen nearby, group, invites, death, /ln check...
+  App            every use case: add, remove, seen nearby, group, invites, death, history, /ln check...
 Adapters/      the ports on the WoW API, and what calls the use cases
   Runtime        chat, safe reads, game events, internal events, startup
   Text           texts and formatting for chat and windows
