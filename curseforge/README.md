@@ -4,7 +4,7 @@
 
 | 后台字段 | 填写内容 |
 | --- | --- |
-| Project name（建议） | Merlin's Player Ledger |
+| Project name | Merlin’s Player Blacklist |
 | Summary | Keep personal player lists and get encounter or group alerts in WoW Forever, with a Simplified Chinese interface and support for Chinese two-part names. |
 | Description | 复制 [description.md](description.md) 的全文，选择 Markdown 格式 |
 | Project avatar | 上传 [logo.png](logo.png)，400 × 400 PNG |

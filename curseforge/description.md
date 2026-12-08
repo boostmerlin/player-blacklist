@@ -1,4 +1,4 @@
-Keep separate lists for open-world PvP and dungeon or raid groups in World of Warcraft: Forever. Add a player with a reason or a private note. The add-on can warn you when it detects a listed player nearby or when you group with someone on your list. Your lists, notes and encounter history are saved locally for your WoW account.
+Merlin’s Player Blacklist keeps separate lists for open-world PvP and dungeon or raid groups in World of Warcraft: Forever. Add a player with a reason or a private note. The add-on can warn you when it detects a listed player nearby or when you group with someone on your list. Your lists, notes and encounter history are saved locally for your WoW account.
 
 **What this fork changes**
 
@@ -12,7 +12,7 @@ This is a standalone replacement for the original. Both editions install to `Int
 
 **简体中文**
 
-这是适用于《魔兽世界》无限服的玩家黑名单插件。野外和副本名单可以分别记录玩家、原因和备注，遇到名单中的玩家或与其组队时可以收到提醒。名单、备注和历史保存在本机账号存档里。
+Merlin’s Player Blacklist 是适用于《魔兽世界》无限服的玩家黑名单插件。野外和副本名单可以分别记录玩家、原因和备注，遇到名单中的玩家或与其组队时可以收到提醒。名单、备注和历史保存在本机账号存档里。
 
 简体中文客户端会自动使用中文界面。手动保存中文姓名时能保留完整首字。在添加窗口或搜索框粘贴“明月 星河”，也能匹配“明月-星河”，次名不同的角色会分开记录。输入 `/ln` 打开名单，`/ln history` 查看原版 1.1.0 引入的组队与疑似击杀者历史。
 

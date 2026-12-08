@@ -1,4 +1,4 @@
-# Player Blacklist · 简体中文修改版
+# Merlin’s Player Blacklist · 简体中文修改版
 
 魔兽世界无限服（WoW: Forever）玩家黑名单插件，可记录野外、副本和团队中的玩家，并在遇见或组队时提醒。
 

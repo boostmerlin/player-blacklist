@@ -1,4 +1,4 @@
-# Player Blacklist (Lista Negra)
+# Merlin’s Player Blacklist (Lista Negra)
 
 > Edición no oficial con traducción al chino simplificado, **1.1.0-zhCN.1**, basada en Player Blacklist 1.1.0 de AndresNG97. [Repositorio de esta edición](https://github.com/boostmerlin/player-blacklist).
 
@@ -30,7 +30,7 @@ Add-on para **World of Warcraft: Forever** que guarda listas negras de jugadores
 1. Descarga el repositorio (**Code → Download ZIP**) y descomprímelo.
 2. Abre la carpeta descargada y usa la **subcarpeta `ListaNegra`**. El ZIP de instalación de Releases ya contiene esa carpeta. Conserva el nombre `ListaNegra` para que coincida con `ListaNegra.toc`.
 3. Muévela a `World of Warcraft\_forever_\Interface\AddOns\`.
-4. Cierra y vuelve a abrir el juego, y activa **Player Blacklist** en la lista de AddOns de la pantalla de personajes.
+4. Cierra y vuelve a abrir el juego, y activa **Merlin’s Player Blacklist** en la lista de AddOns de la pantalla de personajes.
 
 ## Comandos
 

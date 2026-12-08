@@ -1,4 +1,4 @@
-# 玩家黑名单 · 简体中文修改版
+# Merlin’s Player Blacklist · 简体中文修改版
 
 版本：**1.1.0-zhCN.1**，基于 AndresNG97 的 Player Blacklist 1.1.0 修改。
 

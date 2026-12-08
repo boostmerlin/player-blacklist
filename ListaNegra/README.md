@@ -1,6 +1,6 @@
-# Player Blacklist
+# Merlin’s Player Blacklist
 
-> This is the unofficial Simplified Chinese edition, **1.1.0-zhCN.1**, based on the original 1.1.0 by AndresNG97. See [中文说明](README.zhCN.md) and [the modified edition repository](https://github.com/boostmerlin/player-blacklist) for installation and changes.
+> This is the unofficial Simplified Chinese edition, **1.1.0-zhCN.1**, based on Player Blacklist 1.1.0 by AndresNG97. See [中文说明](README.zhCN.md) and [the modified edition repository](https://github.com/boostmerlin/player-blacklist) for installation and changes.
 
 An add-on for **World of Warcraft: Forever** that keeps blacklists of players and warns you when you run into them.
 
@@ -30,7 +30,7 @@ An add-on for **World of Warcraft: Forever** that keeps blacklists of players an
 1. Download the repository (**Code → Download ZIP**) and unzip it.
 2. Open the extracted repository and use its **`ListaNegra` subfolder**. If you downloaded the install ZIP from Releases, that folder is already at the top level. Keep the folder name `ListaNegra` so it matches `ListaNegra.toc`.
 3. Move it to `World of Warcraft\_forever_\Interface\AddOns\`.
-4. Restart the game and enable **Player Blacklist** in the AddOns list on the character screen.
+4. Restart the game and enable **Merlin’s Player Blacklist** in the AddOns list on the character screen.
 
 ## Commands
 
@@ -65,7 +65,7 @@ WoW: Forever runs on the Midnight engine, which restricts add-ons:
 - **The combat log isn't available.** "Who killed you" is worked out from the enemy player who had you targeted in the last few seconds, so it asks before adding them.
 - **In instances, battlegrounds and arenas** the game can hide players' identities. They aren't recognized there.
 - **Nearby detection uses nameplates (about 40 yards):** WoW Forever doesn't let add-ons read the combat log, so turn on enemy nameplates and **Always show nameplates**, or just type `/ln nameplates`. Without them, people are only detected when you target, focus or mouse over them.
-- **No raid markers:** the game no longer lets add-ons set them (it shows a "blocked action" popup), so Player Blacklist only draws its own icon on the nameplate.
+- **No raid markers:** the game no longer lets add-ons set them (it shows a "blocked action" popup), so the add-on only draws its own icon on the nameplate.
 
 ## Translating
 

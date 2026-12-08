@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Player Blacklist
+## Title: Merlin’s Player Blacklist
 ## Title-zhCN: 玩家黑名单
 ## Notes: Player blacklists for the open world (PvP) and dungeons/raids. Icons and alerts when you see them or group with them. /ln
 ## Notes-zhCN: 记录野外和副本黑名单，遇见或组队时提醒。输入 /ln 打开。

@@ -1,4 +1,4 @@
-Initial CurseForge release of the unofficial Simplified Chinese fork, based on Player Blacklist 1.1.0.
+Initial CurseForge release of Merlin’s Player Blacklist, an unofficial Simplified Chinese fork of Player Blacklist 1.1.0.
 
 - Includes a Simplified Chinese interface for the lists, alerts, settings and upstream history tab.
 - Fixes corruption of the first character when saving a Chinese player name.

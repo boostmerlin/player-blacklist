@@ -28,7 +28,7 @@ def main():
     version = match.group(1)
 
     fields = {
-        "Title": "Merlin's Player Ledger",
+        "Title": "Merlin’s Player Blacklist",
         "Title-zhCN": "玩家黑名单（简中修订版）",
         "Author": "AndresNG97 (original), boostmerlin (zhCN fork)",
         "X-Website": "https://github.com/boostmerlin/player-blacklist",
