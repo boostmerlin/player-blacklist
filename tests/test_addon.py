@@ -163,6 +163,26 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(app[b'historyCount'](app, b'party'), 1)
         self.assertEqual(app[b'entry'](app, b'pvp', key)[b'reason'], b'note')
 
+    def test_cleared_or_removed_group_member_starts_at_one_when_seen_again(self):
+        for action in ('clear', 'remove'):
+            with self.subTest(action=action):
+                lua, ns, app = app_fixture()
+                p = app[b'p']
+                p[b'party'][b'inGroup'] = lambda: True
+                p[b'party'][b'members'] = lambda: lua.table_from([b'party1'])
+                p[b'units'][b'identity'] = lambda unit: ('明月'.encode(), '星河'.encode(), b'Player-1')
+                p[b'units'][b'info'] = lambda unit: lua.table()
+                app[b'checkGroup'](app)
+                if action == 'clear':
+                    app[b'clearHistory'](app, b'party')
+                else:
+                    app[b'forget'](app, b'party', '明月-星河'.encode())
+                self.assertEqual(app[b'historyCount'](app, b'party'), 0)
+                app[b'checkGroup'](app)
+                app[b'checkGroup'](app)
+                record = app[b'historyEntry'](app, b'party', '明月-星河'.encode())
+                self.assertEqual(record[b'count'], 1)
+
     def test_chinese_secondary_names_stay_distinct_in_history(self):
         lua, app = self.lua, self.app
         for full in ('明月 星河', '明月-星河', '明月 长空'):

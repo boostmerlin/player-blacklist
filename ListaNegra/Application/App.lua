@@ -435,11 +435,12 @@ function App:recordKiller(s)
 	self:historyChanged()
 end
 
--- A group member: counts as a new group only when they weren't already in it
+-- New history records start at one, including after clearing/removing a member.
+-- Existing records count another group only when they weren't already in it.
 function App:recordMember(k, name, realm, unit)
 	local p = self.p
 	local now, r = p.clock.epoch(), self.history.party[k]
-	local counts = not self.grouped[k] and not (r and r.last and now - r.last < REGROUP_GAP)
+	local counts = not r or (not self.grouped[k] and not (r.last and now - r.last < REGROUP_GAP))
 	self.grouped[k] = true
 	History.note(self.history.party, k, { name = name, realm = self:normRealm(realm), info = p.units.info(unit) },
 		now, p.player.zone(), counts)

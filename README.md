@@ -16,9 +16,10 @@
 | 兼容旧记录 | 首次加载时修正旧版将带空格全名存入姓名字段的记录，保留备注等资料；出现记录冲突时保留原记录。 |
 | 改进列表搜索 | 搜索框可直接粘贴带空格的全名，也保留姓名片段和备注搜索。 |
 | 补齐提醒默认值 | 修复上游 1.1.0 中提醒缩放默认值被误写进注释的问题，新安装时保留正常的默认大小。 |
-| 补充自动检查 | 增加 19 项测试，覆盖姓名、匹配、旧数据迁移、搜索、历史记录、翻译格式和 Lua 5.1 语法。 |
+| 修复组队历史计数 | 在队伍中清空或删除历史后，下次记录从 1 次开始，避免显示 0 次。 |
+| 补充自动检查 | 增加 20 项测试，覆盖姓名、匹配、旧数据迁移、搜索、历史记录、翻译格式和 Lua 5.1 语法。 |
 
-插件运行代码的修改集中在 `Domain/Names.lua`、`Domain/Blacklist.lua`、`Domain/Settings.lua`、`UI/ListPage.lua`、新增的 `Locales/zhCN.lua` 和加载清单 `ListaNegra.toc`。详细记录见 [更新日志](ListaNegra/CHANGELOG.md)。
+插件运行代码的修改集中在 `Domain/Names.lua`、`Domain/Blacklist.lua`、`Domain/Settings.lua`、`Application/App.lua`、`UI/ListPage.lua`、新增的 `Locales/zhCN.lua` 和加载清单 `ListaNegra.toc`。详细记录见 [更新日志](ListaNegra/CHANGELOG.md)。
 
 ## 历史记录（原版 1.1.0 功能）
 
@@ -58,7 +59,7 @@ python -m pip install -r tests/requirements.txt
 python -X utf8 tests/test_addon.py -v
 ```
 
-测试使用模拟游戏接口，不读取或修改游戏内的黑名单数据。发布前 19 项测试全部通过，覆盖旧版本升级、历史计数与清空、组队重载去重及中文姓名处理。
+测试使用模拟游戏接口，不读取或修改游戏内的黑名单数据。发布前 20 项测试全部通过，覆盖旧版本升级、历史计数与清空、组队重载去重及中文姓名处理。
 
 ## 来源与许可
 
