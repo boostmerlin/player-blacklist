@@ -1,16 +1,16 @@
 ## Interface: 16001
 ## Title: Merlin’s Player Blacklist
-## Title-zhCN: 玩家黑名单
+## Title-zhCN: 玩家黑名单（简中修订版）
 ## Notes: Player blacklists for the open world (PvP) and dungeons/raids. Icons and alerts when you see them or group with them. /ln
 ## Notes-zhCN: 记录野外和副本黑名单，遇见或组队时提醒。输入 /ln 打开。
 ## Notes-esES: Listas negras de jugadores: mundo abierto (PvP) y mazmorras/bandas. Iconos y avisos al verlos o agruparte con ellos. /ln
 ## Notes-esMX: Listas negras de jugadores: mundo abierto (PvP) y mazmorras/bandas. Iconos y avisos al verlos o agruparte con ellos. /ln
-## Author: AndresNG97
+## Author: AndresNG97 (original), boostmerlin (zhCN fork)
 ## Version: 1.1.0-zhCN.1
 ## SavedVariables: ListaNegraDB
 ## IconTexture: Interface\TargetingFrame\UI-RaidTargetingIcon_8
 ## AddonCompartmentFunc: ListaNegra_OnCompartmentClick
-## X-Website: https://github.com/AndresNG97/black-list
+## X-Website: https://github.com/boostmerlin/player-blacklist
 ## X-License: MIT
 ## X-Curse-Project-ID: 1812326
 
