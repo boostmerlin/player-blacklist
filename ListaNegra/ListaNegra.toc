@@ -12,7 +12,7 @@
 ## AddonCompartmentFunc: ListaNegra_OnCompartmentClick
 ## X-Website: https://github.com/boostmerlin/player-blacklist
 ## X-License: MIT
-## X-Curse-Project-ID: 1812326
+## X-Curse-Project-ID: 1860316
 
 # Runtime and texts
 Adapters\Runtime.lua

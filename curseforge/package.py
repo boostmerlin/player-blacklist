@@ -8,13 +8,14 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 OUTPUT_DIR = Path(__file__).resolve().parent
 ADDON_DIR = OUTPUT_DIR.parent / "ListaNegra"
+UPSTREAM_PROJECT_ID = 1812326
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project-id", type=int, help="CurseForge ID of this fork")
+    parser.add_argument("--project-id", type=int, help="Override the CurseForge project ID in ListaNegra.toc")
     project_id = parser.parse_args().project_id
-    if project_id is not None and (project_id < 1 or project_id == 1812326):
+    if project_id is not None and (project_id < 1 or project_id == UPSTREAM_PROJECT_ID):
         parser.error("Use the positive numeric ID of the fork's own CurseForge project.")
 
     toc_path = ADDON_DIR / "ListaNegra.toc"
@@ -26,6 +27,12 @@ def main():
     if not match:
         parser.error("ListaNegra.toc must contain a valid Version header.")
     version = match.group(1)
+
+    if project_id is None:
+        id_header = re.search(r"^## X-Curse-Project-ID:[ \t]*([1-9][0-9]*)[ \t]*$",
+                              source_toc, re.MULTILINE)
+        if id_header and int(id_header.group(1)) != UPSTREAM_PROJECT_ID:
+            project_id = int(id_header.group(1))
 
     fields = {
         "Title": "Merlin’s Player Blacklist",

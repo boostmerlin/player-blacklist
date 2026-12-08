@@ -1,0 +1,10 @@
+package-as: ListaNegra
+
+move-folders:
+  ListaNegra/ListaNegra: ListaNegra
+
+ignore:
+  - curseforge
+  - tests
+  - README.md
+  - LICENSE

@@ -30,11 +30,11 @@
 python curseforge/package.py
 ```
 
-默认生成的首发包省略了 `X-Curse-Project-ID`。原版的编号是 `1812326`。新项目创建后，可以用以下命令把自己的编号写入 ZIP，将 `YOUR_PROJECT_ID` 换成作者后台显示的数字。
+脚本默认从 `ListaNegra/ListaNegra.toc` 读取 `X-Curse-Project-ID`。本项目的编号是 `1860316`。需要为另一个独立项目生成 ZIP 时，可用 `--project-id` 指定该项目的编号。
 
-```sh
-python curseforge/package.py --project-id YOUR_PROJECT_ID
-```
+## CurseForge 自动打包
+
+仓库根目录的 [`.pkgmeta`](../.pkgmeta) 将插件打包到 ZIP 顶层的 `ListaNegra/`。手动打包与自动打包共用同一份 TOC。
 
 <details>
 <summary>Logo 设计记录</summary>
